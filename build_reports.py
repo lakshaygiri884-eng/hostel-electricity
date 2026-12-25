@@ -1129,7 +1129,7 @@ def build_pdf(final_df, high_df, block_summary, cat_counts, stats, key_rooms, c1
     ]))
     story.append(t_all)
 
-    # Page 4: Reflection + 3-5 Min Explanation Script
+    # Page 4: Reflection & Recommendations
     story.append(PageBreak())
     story.append(Paragraph("7. Findings, Reflection & Recommendations", s_h1))
     reflections = [
@@ -1141,19 +1141,9 @@ def build_pdf(final_df, high_df, block_summary, cat_counts, stats, key_rooms, c1
     ]
     for title, text in reflections:
         story.append(Paragraph(f"<b>{title}</b><br/>{text}", s_body))
-        story.append(Spacer(1, 2))
+        story.append(Spacer(1, 4))
 
-    story.append(Spacer(1, 6))
-    story.append(Paragraph("8. 3–5 Minute Presentation / Explanation Script", s_h1))
-    story.append(Paragraph(
-        "<i>Use this structured script during your viva or 3–5 minute video/audio walkthrough.</i>",
-        s_small
-    ))
-    for heading, body in script_paragraphs:
-        story.append(Paragraph(f"<b><font color='{TEAL}'>{heading}</font></b><br/>{body}", s_body))
-        story.append(Spacer(1, 2))
-
-    story.append(Spacer(1, 8))
+    story.append(Spacer(1, 10))
     story.append(HRFlowable(width="100%", thickness=0.6, color=colors.HexColor(BORDER_HEX)))
     story.append(Paragraph(
         f"Submitted by <b>{STUDENT_NAME}</b> (Admission No: <b>{ADMISSION_NO}</b>)  •  GitHub: {REPO_URL}",
